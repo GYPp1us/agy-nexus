@@ -373,10 +373,10 @@ func listRootLocations() []fsEntry {
 	home, _ := os.UserHomeDir()
 	if home != "" {
 		quick := []struct{ label, p string }{
-			{"Scratch 宸ヤ綔鍖?, filepath.Join(home, ".gemini", "antigravity", "scratch")},
-			{"鐢ㄦ埛涓荤洰褰?, home},
-			{"妗岄潰 (Desktop)", filepath.Join(home, "Desktop")},
-			{"鏂囨。 (Documents)", filepath.Join(home, "Documents")},
+			{"Scratch 工作区", filepath.Join(home, ".gemini", "antigravity", "scratch")},
+			{"用户主目录", home},
+			{"桌面 (Desktop)", filepath.Join(home, "Desktop")},
+			{"文档 (Documents)", filepath.Join(home, "Documents")},
 		}
 		for _, q := range quick {
 			if st, err := os.Stat(q.p); err == nil && st.IsDir() {

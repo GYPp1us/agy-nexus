@@ -73,7 +73,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 3. Enforce client auth on all other paths 鈥?stealth 404 for unauthenticated traffic
+	// 3. Enforce client auth on all other paths — stealth 404 for unauthenticated traffic
 	if !s.guard.CheckClient(r) {
 		http.NotFound(w, r)
 		return
@@ -166,7 +166,7 @@ const daemonOfflineHTML = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>AGY Nexus - PC 鏈笂绾?/title>
+<title>AGY Nexus - PC 未上线</title>
 <style>
   body { font-family: system-ui, sans-serif; background: #0f1115; color: #e6eaf2; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
   .card { background:#181c24; border:1px solid #2a3140; border-radius:16px; padding:28px 32px; max-width:420px; text-align:center; }
@@ -177,9 +177,9 @@ const daemonOfflineHTML = `<!doctype html>
 </head>
 <body>
 <div class="card">
-  <h2>PC 瀹堟姢杩涚▼鏆傛湭鍦ㄧ嚎</h2>
-  <p>HZ 杞彂鑺傜偣宸插氨缁紝姝ｅ湪绛夊緟鏈湴鐢佃剳涓婄殑 agy-nexus-daemon 寤虹珛闅ч亾杩炴帴锛岄〉闈㈡瘡 4 绉掕嚜鍔ㄥ埛鏂般€?/p>
-  <button onclick="location.reload()">绔嬪嵆閲嶈瘯</button>
+  <h2>PC 守护进程暂未在线</h2>
+  <p>HZ 转发节点已就绪，正在等待本地电脑上的 agy-nexus-daemon 建立隧道连接，页面每 4 秒自动刷新。</p>
+  <button onclick="location.reload()">立即重试</button>
 </div>
 <script>setTimeout(()=>location.reload(), 4000);</script>
 </body>
