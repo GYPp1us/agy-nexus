@@ -6,6 +6,7 @@
 dist/
 build/
 bin/
+release/
 
 # Node
 node_modules/
