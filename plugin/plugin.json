@@ -1,0 +1,12 @@
+{
+  "name": "agy-nexus",
+  "displayName": "AGY Nexus 控制台",
+  "description": "多账号 OAuth 快照轮换、CodexProxyGuard 代理重启、HZ 远程隧道与安卓平板配对管理面板。",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 AGY Nexus 控制台",
+    "查看当前 AGY 账号池和 HZ 隧道状态",
+    "录入当前账号快照到账号池"
+  ]
+}

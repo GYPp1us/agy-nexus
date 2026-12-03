@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGY Nexus 控制台</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>AGY Nexus</h1>
+          <div id="subtitle" class="sub">正在连接本地守护进程…</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-refresh" class="btn ghost">刷新</button>
+        <button id="btn-restart" class="btn ghost">代理重启 AGY</button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="banner" class="banner hidden"></div>
+
+    <section class="grid-cards" id="status-cards"></section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="accounts">账号池轮换</button>
+      <button class="tab" data-tab="pairing">平板配对</button>
+      <button class="tab" data-tab="settings">隧道与代理</button>
+    </nav>
+
+    <main id="tab-accounts" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>录入当前登录账号</h2>
+          <span class="muted">自动抓取 Windows 凭据与 Scope ID</span>
+        </div>
+        <div class="form-row">
+          <input id="cap-name" placeholder="昵称（如 主号 Pro / 备用号 A）" />
+          <input id="cap-email" placeholder="邮箱（可选，自动识别）" />
+          <input id="cap-note" placeholder="备注（如 额度/套餐）" />
+          <button id="btn-capture" class="btn primary">保存当前快照</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>已保存账号列表</h2>
+          <span id="acc-count" class="muted">0 个账号</span>
+        </div>
+        <div id="account-list" class="account-list"></div>
+      </div>
+    </main>
+
+    <main id="tab-pairing" class="panel hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>安卓平板 App 配对配置</h2>
+          <button id="btn-load-pairing" class="btn primary">加载 / 显示配对信息</button>
+        </div>
+        <p class="muted">在平板端 AGY Nexus App 首次打开时，直接粘贴下方配对 JSON 或打开直连认证链接即可完成无感绑定。</p>
+        <div id="pairing-box" class="pairing-box hidden">
+          <div class="kv"><span>转发地址</span><code id="pair-url"></code></div>
+          <div class="kv"><span>访问 Token</span><code id="pair-token"></code></div>
+          <div class="kv"><span>一键认证 URL</span><code id="pair-auth"></code></div>
+          <div class="form-row" style="margin-top:12px">
+            <button id="btn-copy-json" class="btn primary">复制平板配对 JSON</button>
+            <button id="btn-copy-auth" class="btn ghost">复制浏览器直连 URL</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="tab-settings" class="panel hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>守护进程与转发配置</h2>
+          <span class="muted">修改后保存在 ~/.agy-nexus/config.json</span>
+        </div>
+        <div class="form-grid">
+          <label>
+            <span>HZ 反向隧道 WSS 地址</span>
+            <input id="cfg-relay-url" placeholder="wss://hz.arcol.site/_nexus/tunnel" />
+          </label>
+          <label>
+            <span>对外 HTTPS 访问地址</span>
+            <input id="cfg-public-url" placeholder="https://hz.arcol.site" />
+          </label>
+          <label>
+            <span>AGY 启动模式</span>
+            <select id="cfg-launch-mode">
+              <option value="codex-guard">codex-guard（复用 CodexProxyGuard 7891 代理）</option>
+              <option value="direct-proxy">direct-proxy（直接注入代理拉起 App）</option>
+              <option value="headless">headless（无界面独立 language_server）</option>
+            </select>
+          </label>
+          <label>
+            <span>本地代理地址</span>
+            <input id="cfg-proxy-addr" placeholder="http://127.0.0.1:7891" />
+          </label>
+          <label>
+            <span>Tunnel Secret（留空不修改）</span>
+            <input id="cfg-tunnel-secret" type="password" placeholder="与 HZ 节点一致" />
+          </label>
+          <label>
+            <span>Client Token（留空不修改）</span>
+            <input id="cfg-client-token" type="password" placeholder="平板访问密钥" />
+          </label>
+        </div>
+        <div class="form-row" style="margin-top:14px">
+          <button id="btn-save-cfg" class="btn primary">保存配置</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module">/*__INLINE_JS__*/</script>
+</body>
+</html>

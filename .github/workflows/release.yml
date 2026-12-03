@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-all:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build daemon & relay
+        run: |
+          mkdir -p release-assets
+          (cd daemon && go mod tidy && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o ../release-assets/agy-nexus-daemon-windows-amd64.exe ./cmd/agy-nexus-daemon)
+          (cd relay && go mod tidy && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o ../release-assets/agy-nexus-relay-linux-amd64 ./cmd/agy-nexus-relay)
+
+      - name: Build AGY sidebar plugin
+        run: |
+          (cd plugin && npm install --no-audit --no-fund && npm run build && zip -r ../release-assets/agy-nexus-plugin.zip plugin.json mcp_config.json package.json assets dist server skills)
+
+      - name: Build Android APK
+        run: |
+          (cd android && gradle assembleRelease --no-daemon)
+          cp android/app/build/outputs/apk/release/app-release.apk "release-assets/agy-nexus-android-${GITHUB_REF_NAME}.apk"
+
+      - name: Generate checksums
+        run: |
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

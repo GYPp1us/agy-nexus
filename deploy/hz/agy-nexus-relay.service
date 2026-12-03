@@ -1,0 +1,18 @@
+[Unit]
+Description=AGY Nexus Reverse Tunnel Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/agy-nexus/current
+EnvironmentFile=/opt/agy-nexus/shared/.env
+ExecStart=/opt/agy-nexus/current/agy-nexus-relay
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

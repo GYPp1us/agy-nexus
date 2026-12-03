@@ -1,0 +1,26 @@
+# Build outputs
+*.exe
+*.apk
+*.aab
+*.zip
+dist/
+build/
+bin/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+*.keystore
+*.jks
+
+# Local secrets / runtime
+.env
+config.local.json
+profiles/
+*.log
