@@ -1,4 +1,4 @@
-﻿package agy
+package agy
 
 import (
 	"bytes"

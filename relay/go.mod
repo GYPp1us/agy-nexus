@@ -1,4 +1,4 @@
-﻿module github.com/GYPp1us/agy-nexus/relay
+module github.com/GYPp1us/agy-nexus/relay
 
 go 1.23
 
