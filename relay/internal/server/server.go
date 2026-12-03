@@ -14,7 +14,7 @@ import (
 	"github.com/GYPp1us/agy-nexus/relay/internal/tunnel"
 )
 
-const Version = "0.1.0"
+const Version = "0.1.1"
 
 type Server struct {
 	guard     *auth.Guard

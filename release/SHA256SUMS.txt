@@ -1,0 +1,4 @@
+97d5b4ceeadbbd402600df61b0c60ce8cf38f251f6527c7b8d3efcea3eee2ab8  agy-nexus-android-v0.1.0.apk
+de763fa0542dfeddacf693b0d3ba6d77c244916c5ab68b1a43458292b7514dc1  agy-nexus-daemon-windows-amd64.exe
+b46f0834cb7124928f49c06f38c33435159c87f28e6c1d5fc1d067432a6c1092  agy-nexus-plugin.zip
+47b8c42f1aae1db7cbe09f09b23c1c040524edc60ddfd5ada61b1f8d0791b6bc  agy-nexus-relay-linux-amd64

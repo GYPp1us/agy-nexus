@@ -4,7 +4,7 @@ import {
   applyHostStyleVariables,
 } from '@modelcontextprotocol/ext-apps';
 
-const app = new App({ name: 'AGY Nexus', version: '0.1.0' }, {});
+const app = new App({ name: 'AGY Nexus', version: '0.1.1' }, {});
 let latestState = null;
 let latestPairing = null;
 let pollTimer = null;
