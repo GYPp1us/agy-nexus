@@ -4,18 +4,48 @@
     android:height="108dp"
     android:viewportWidth="128"
     android:viewportHeight="128">
+
+    <!-- Subtle outer ring centered at (64,64), radius 30 -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M44,34A12,12 0 1,0 44,58A12,12 0 1,0 44,34Z" />
+        android:strokeColor="#3DFFFFFF"
+        android:strokeWidth="4"
+        android:pathData="M64,34 A30,30 0 1,0 64,94 A30,30 0 1,0 64,34 Z" />
+
+    <!-- Symmetric diamond connector -->
     <path
-        android:fillColor="#93C5FD"
-        android:pathData="M84,34A12,12 0 1,0 84,58A12,12 0 1,0 84,34Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M64,71A13,13 0 1,0 64,97A13,13 0 1,0 64,71Z" />
+        android:strokeColor="#8CFFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M64,38 L90,64 L64,90 L38,64 Z" />
+
+    <!-- Cross axes passing strictly through (64,64) -->
     <path
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="6"
+        android:strokeWidth="4.5"
         android:strokeLineCap="round"
-        android:pathData="M53,52L59,73M75,52L69,73M56,46H72" />
+        android:pathData="M38,64 H90 M64,38 V90" />
+
+    <!-- Top & bottom white nodes (r=7) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,31 A7,7 0 1,0 64,45 A7,7 0 1,0 64,31 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,83 A7,7 0 1,0 64,97 A7,7 0 1,0 64,83 Z" />
+
+    <!-- Left & right ice-blue nodes (r=7) -->
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M38,57 A7,7 0 1,0 38,71 A7,7 0 1,0 38,57 Z" />
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M90,57 A7,7 0 1,0 90,71 A7,7 0 1,0 90,57 Z" />
+
+    <!-- Center hub node (r=11 white + r=4.5 blue core) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,53 A11,11 0 1,0 64,75 A11,11 0 1,0 64,53 Z" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M64,59.5 A4.5,4.5 0 1,0 64,68.5 A4.5,4.5 0 1,0 64,59.5 Z" />
 </vector>
