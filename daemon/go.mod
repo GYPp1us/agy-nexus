@@ -1,4 +1,4 @@
-module github.com/GemiNeko/agy-nexus/daemon
+﻿module github.com/GYPp1us/agy-nexus/daemon
 
 go 1.23
 

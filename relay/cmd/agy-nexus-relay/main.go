@@ -1,4 +1,4 @@
-package main
+﻿package main
 
 import (
 	"context"
@@ -9,9 +9,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/GemiNeko/agy-nexus/relay/internal/auth"
-	"github.com/GemiNeko/agy-nexus/relay/internal/server"
-	"github.com/GemiNeko/agy-nexus/relay/internal/tunnel"
+	"github.com/GYPp1us/agy-nexus/relay/internal/auth"
+	"github.com/GYPp1us/agy-nexus/relay/internal/server"
+	"github.com/GYPp1us/agy-nexus/relay/internal/tunnel"
 )
 
 func main() {

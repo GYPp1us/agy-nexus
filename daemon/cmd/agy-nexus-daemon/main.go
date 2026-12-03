@@ -1,4 +1,4 @@
-package main
+﻿package main
 
 import (
 	"context"
@@ -10,12 +10,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/GemiNeko/agy-nexus/daemon/internal/agy"
-	"github.com/GemiNeko/agy-nexus/daemon/internal/api"
-	"github.com/GemiNeko/agy-nexus/daemon/internal/config"
-	"github.com/GemiNeko/agy-nexus/daemon/internal/cred"
-	"github.com/GemiNeko/agy-nexus/daemon/internal/proxy"
-	"github.com/GemiNeko/agy-nexus/daemon/internal/tunnel"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/agy"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/api"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/config"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/cred"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/proxy"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/tunnel"
 )
 
 func main() {

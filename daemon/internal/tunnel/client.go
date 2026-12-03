@@ -1,4 +1,4 @@
-package tunnel
+﻿package tunnel
 
 import (
 	"context"
@@ -13,7 +13,7 @@ import (
 	"github.com/gorilla/websocket"
 	"github.com/hashicorp/yamux"
 
-	"github.com/GemiNeko/agy-nexus/daemon/internal/config"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/config"
 )
 
 type Client struct {

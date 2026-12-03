@@ -1,4 +1,4 @@
-package proxy
+﻿package proxy
 
 import (
 	"crypto/tls"
@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/GemiNeko/agy-nexus/daemon/internal/agy"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/agy"
 )
 
 type Handler struct {
@@ -169,7 +169,7 @@ const offlinePageHTML = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>AGY Nexus - 等待后端就绪</title>
+<title>AGY Nexus - 绛夊緟鍚庣灏辩华</title>
 <style>
   body { font-family: system-ui, sans-serif; background: #0f1115; color: #e6eaf2; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
   .card { background:#181c24; border:1px solid #2a3140; border-radius:16px; padding:28px 32px; max-width:420px; text-align:center; }
@@ -180,9 +180,9 @@ const offlinePageHTML = `<!doctype html>
 </head>
 <body>
 <div class="card">
-  <h2>Antigravity 后端启动中 / 未连接</h2>
-  <p>PC 端守护进程在线，但尚未探测到活跃的 Antigravity language_server。正在自动重连，也可以点击下方重启。</p>
-  <button onclick="fetch('/_nexus/api/agy/restart',{method:'POST'}).then(()=>setTimeout(()=>location.reload(),3000))">通过代理重启 AGY</button>
+  <h2>Antigravity 鍚庣鍚姩涓?/ 鏈繛鎺?/h2>
+  <p>PC 绔畧鎶よ繘绋嬪湪绾匡紝浣嗗皻鏈帰娴嬪埌娲昏穬鐨?Antigravity language_server銆傛鍦ㄨ嚜鍔ㄩ噸杩烇紝涔熷彲浠ョ偣鍑讳笅鏂归噸鍚€?/p>
+  <button onclick="fetch('/_nexus/api/agy/restart',{method:'POST'}).then(()=>setTimeout(()=>location.reload(),3000))">閫氳繃浠ｇ悊閲嶅惎 AGY</button>
 </div>
 <script>setTimeout(()=>location.reload(), 4000);</script>
 </body>

@@ -1,4 +1,4 @@
-package agy
+﻿package agy
 
 import (
 	"bytes"
@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/GemiNeko/agy-nexus/daemon/internal/config"
-	"github.com/GemiNeko/agy-nexus/daemon/internal/cred"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/config"
+	"github.com/GYPp1us/agy-nexus/daemon/internal/cred"
 )
 
 type LSInfo struct {
